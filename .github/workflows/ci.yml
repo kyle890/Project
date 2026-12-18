@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t currency-converter:latest .
+      - name: Run the C program inside the image
+        run: echo "100 EUR USD" | docker run --rm -i currency-converter:latest /app/converter
+      - name: All tests in test_converter.c
+        run: ./test.sh

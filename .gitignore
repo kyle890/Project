@@ -1,0 +1,15 @@
+# Compiled output
+converter
+converter_test
+test_converter
+*.o
+*.out
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,16 @@
+# One-off Kubernetes Job: runs the C converter once from the Docker image.
+# Run with: kubectl apply -f Job.yaml && kubectl logs job/converter-job
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: converter-job
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: converter
+          image: currency-converter:latest
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "echo '100 EUR USD' | /app/converter"]

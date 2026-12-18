@@ -1,0 +1,19 @@
+# Kubernetes CronJob: runs the C converter every day at 08:00.
+# Run with: kubectl apply -f CronJob.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: converter-cronjob
+spec:
+  schedule: "0 8 * * *"
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: converter
+              image: currency-converter:latest
+              imagePullPolicy: IfNotPresent
+              command: ["sh", "-c", "echo '100 EUR USD' | /app/converter"]
